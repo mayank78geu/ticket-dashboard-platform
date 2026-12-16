@@ -301,6 +301,30 @@ export function TicketModal({
               </div>
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
+                  Registered Email
+                </span>
+                {ticket.registeredEmail ? (
+                  <a
+                    href={`mailto:${ticket.registeredEmail}`}
+                    className="text-[#3A57A8] font-medium hover:underline inline-flex items-center gap-1 break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{ticket.registeredEmail}</span>
+                  </a>
+                ) : (
+                  <span className="text-slate-700">—</span>
+                )}
+              </div>
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
+                  Full Name
+                </span>
+                <span className="font-medium text-slate-900">
+                  {ticket.fullName || "—"}
+                </span>
+              </div>
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
                   Intern ID
                 </span>
                 <span className="font-mono font-medium text-slate-900">

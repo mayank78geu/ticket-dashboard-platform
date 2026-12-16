@@ -13,6 +13,7 @@ export interface Ticket {
   rowNumber: number;
   timestamp: string;
   email: string;
+  registeredEmail: string;
   fullName: string;
   internId: string;
   phone: string;

@@ -108,7 +108,7 @@ function buildColumnMap(headerRow: string[]): ColumnMap {
     phone: findIdx(/phone|whatsapp/i, 5),
     domain: findIdx(/^domain$/i, 6),
     queryCategory: findIdx(/category/i, 7),
-    queryText: findIdx(/describe|query|open\s*question/i, 8),
+    queryText: findIdx(/describe|open\s*question/i, 8),
     supportingLink: findIdx(/screenshot|supporting|document\s*link/i, -1),
   };
 }
@@ -128,6 +128,7 @@ function rowToTicket(
     rowNumber,
     timestamp: cell(colMap.timestamp),
     email: primaryEmail || regEmail,
+    registeredEmail: regEmail,
     fullName: cell(colMap.fullName),
     internId: cell(colMap.internId),
     phone: cell(colMap.phone),

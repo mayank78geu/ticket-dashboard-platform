@@ -262,6 +262,7 @@ export function DashboardView({
           t.internId,
           t.fullName,
           t.email,
+          t.registeredEmail,
           t.queryText,
           t.queryCategory,
           t.domain,
