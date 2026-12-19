@@ -714,31 +714,31 @@ export function DashboardView({
               aria-labelledby={tableCaptionId}
               className="table-wrapper"
             >
-              <table className="ticket-table text-sm text-left">
+              <table className="ticket-table lg:table-fixed text-sm text-left">
                 <caption id={tableCaptionId} className="sr-only">
                   Intern Query Tickets
                 </caption>
                 <thead className="bg-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-600 border-b border-slate-200">
                   <tr>
-                    <th scope="col" className="px-4 py-3 bg-slate-100">
+                    <th scope="col" className="px-4 py-3 bg-slate-100 w-[130px]">
                       Ticket ID
                     </th>
-                    <th scope="col" className="px-4 py-3">
+                    <th scope="col" className="px-4 py-3 w-[200px]">
                       Intern
                     </th>
-                    <th scope="col" className="px-4 py-3">
+                    <th scope="col" className="px-4 py-3 w-[190px]">
                       Domain &amp; Category
                     </th>
                     <th scope="col" className="px-4 py-3">
                       Query
                     </th>
-                    <th scope="col" className="px-4 py-3">
+                    <th scope="col" className="px-4 py-3 w-[130px]">
                       Assigned To
                     </th>
-                    <th scope="col" className="px-4 py-3">
+                    <th scope="col" className="px-4 py-3 w-[115px]">
                       Status
                     </th>
-                    <th scope="col" className="px-4 py-3 text-right">
+                    <th scope="col" className="px-4 py-3 text-right w-[95px]">
                       Action
                     </th>
                   </tr>
@@ -752,15 +752,20 @@ export function DashboardView({
                     >
                       <th
                         scope="row"
-                        className="px-4 py-3.5 font-mono text-xs font-bold text-[#3A57A8] bg-white whitespace-nowrap"
+                        className="px-4 py-3.5 font-mono text-xs font-bold text-[#3A57A8] bg-white"
                       >
-                        <div>{ticket.ticketId || `ROW-${ticket.rowNumber}`}</div>
-                        <div className="font-sans font-normal text-[11px] text-slate-400 mt-0.5">
+                        <div
+                          className="truncate"
+                          title={ticket.ticketId || `ROW-${ticket.rowNumber}`}
+                        >
+                          {ticket.ticketId || `ROW-${ticket.rowNumber}`}
+                        </div>
+                        <div className="font-sans font-normal text-[11px] text-slate-400 mt-0.5 truncate">
                           {ticket.internId || "No ID"}
                         </div>
                       </th>
                       <td data-label="Intern" className="px-4 py-3.5">
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-slate-900 truncate" title={ticket.fullName}>
                           {ticket.fullName || "Unnamed"}
                         </div>
                         <div className="text-xs text-slate-500 break-all">
@@ -777,9 +782,11 @@ export function DashboardView({
                       </td>
                       <td
                         data-label="Query"
-                        className="px-4 py-3.5 max-w-xs text-slate-700"
+                        className="px-4 py-3.5 text-slate-700"
                       >
-                        <p className="line-clamp-2">{ticket.queryText}</p>
+                        <p className="line-clamp-2 break-words">
+                          {ticket.queryText || "—"}
+                        </p>
                       </td>
                       <td
                         data-label="Assigned To"

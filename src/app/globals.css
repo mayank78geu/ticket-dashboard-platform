@@ -45,6 +45,11 @@ dialog::backdrop {
   border-spacing: 0;
 }
 
+.ticket-table th,
+.ticket-table td {
+  vertical-align: top;
+}
+
 .ticket-table thead {
   position: sticky;
   inset-block-start: 0;
