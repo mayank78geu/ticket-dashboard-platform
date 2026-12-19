@@ -113,6 +113,19 @@ function buildColumnMap(headerRow: string[]): ColumnMap {
   };
 }
 
+function isPlaceholderTicketId(value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  return (
+    !normalized ||
+    normalized === "na" ||
+    normalized === "n/a" ||
+    normalized === "none" ||
+    normalized === "nil" ||
+    normalized === "-" ||
+    normalized === "--"
+  );
+}
+
 function rowToTicket(
   row: string[],
   rowNumber: number,
@@ -195,7 +208,7 @@ export async function syncAndListTickets(): Promise<Ticket[]> {
     const rawStatus = (row[11] ?? "").trim();
 
     let rowChanged = false;
-    if (!ticketId) {
+    if (isPlaceholderTicketId(ticketId)) {
       maxTicketNum += 1;
       ticketId = formatTicketId(maxTicketNum);
       row[9] = ticketId;
@@ -245,7 +258,7 @@ export async function getTicketByRow(rowNumber: number): Promise<Ticket | null> 
 
   const res = await sheets.spreadsheets.values.batchGet({
     spreadsheetId,
-    ranges: [sheetRange("A1:I1"), sheetRange(`A${rowNumber}:P${rowNumber}`)],
+    ranges: [sheetRange("A1:P1"), sheetRange(`A${rowNumber}:P${rowNumber}`)],
   });
 
   const valueRanges = res.data.valueRanges ?? [];

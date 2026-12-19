@@ -124,6 +124,9 @@ export function buildAssignmentEmailHtml(params: {
   const safeTicketId = escapeHtml(ticket.ticketId || `ROW-${ticket.rowNumber}`);
   const safeInternName = escapeHtml(ticket.fullName || "Intern");
   const safeInternEmail = escapeHtml(ticket.email || "—");
+  const safeRegisteredEmail = escapeHtml(ticket.registeredEmail || "");
+  const safeInternId = escapeHtml(ticket.internId || "Not allotted");
+  const safePhone = escapeHtml(ticket.phone || "—");
   const safeCategory = escapeHtml(ticket.queryCategory || "General Query");
   const safeDomain = escapeHtml(ticket.domain || "Winter Internship");
   const safeQuery = formatMultilineHtml(ticket.queryText || "");
@@ -163,6 +166,8 @@ export function buildAssignmentEmailHtml(params: {
                     <strong>Ticket ID:</strong> ${safeTicketId}<br />
                     <strong>Assigned By:</strong> ${safeAssignedBy}<br />
                     <strong>Intern:</strong> ${safeInternName} (${safeInternEmail})<br />
+                    ${safeRegisteredEmail && safeRegisteredEmail !== safeInternEmail ? `<strong>Registered Email:</strong> ${safeRegisteredEmail}<br />` : ""}
+                    <strong>Intern ID:</strong> ${safeInternId} &nbsp;|&nbsp; <strong>Phone:</strong> ${safePhone}<br />
                     <strong>Domain &amp; Category:</strong> ${safeDomain} &bull; ${safeCategory}
                   </td>
                 </tr>
